@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Elite Architectural Firm</title>
+
+<style>
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    color:#fff;
+    min-height:100vh;
+    padding:25px;
+
+    background:
+    linear-gradient(rgba(8,18,25,.94),rgba(8,18,25,.94)),
+    repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 49px,
+        rgba(255,211,105,.05) 50px
+    ),
+    repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 49px,
+        rgba(255,211,105,.05) 50px
+    );
+
+    transition:background 1s ease;
+}
+
+
+/* ---------- MAIN CONTAINER ---------- */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero{
+    min-height:300px;
+    padding:50px 30px;
+    text-align:center;
+
+    background:
+    linear-gradient(rgba(10,20,27,.72),rgba(10,20,27,.92)),
+    url("building.jpeg");
+
+    background-size:cover;
+    background-position:center;
+
+    border:1px solid rgba(255,211,105,.3);
+    border-radius:25px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.5),
+    inset 0 0 50px rgba(255,211,105,.04);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:48px;
+    color:#FFD369;
+    letter-spacing:4px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 10px rgba(255,211,105,.5),
+    3px 3px 10px #000;
+}
+
+.tagline{
+    margin-top:12px;
+    font-size:18px;
+    letter-spacing:2px;
+    color:#ddd;
+}
+
+.line{
+    width:100px;
+    height:3px;
+    background:#FFD369;
+    margin:20px auto;
+    border-radius:10px;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+nav{
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:15px;
+
+    padding:5px;
+    margin-bottom:25px;
+
+    text-align:center;
+}
+
+nav a{
+    display:inline-block;
+    color:#ddd;
+    text-decoration:none;
+    padding:13px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:#FFD369;
+    color:#111;
+    transform:translateY(-2px);
+}
+
+
+/* ---------- SECTION BOX ---------- */
+
+.box{
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    padding:28px;
+    margin-bottom:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.3);
+
+    transition:.4s;
+}
+
+.box:hover{
+    transform:translateY(-5px);
+    border-color:rgba(255,211,105,.35);
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.4),
+    0 0 25px rgba(255,211,105,.06);
+}
+
+h2{
+    color:#FFD369;
+    margin-bottom:15px;
+    font-size:25px;
+}
+
+h2::before{
+    content:"◆ ";
+    font-size:14px;
+}
+
+
+/* ---------- CLOCK ---------- */
+
+.clock-box{
+    text-align:center;
+}
+
+.clock-label{
+    color:#aaa;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+}
+
+#clock{
+    margin-top:12px;
+
+    font-size:45px;
+    font-weight:bold;
+    letter-spacing:4px;
+
+    color:#FFD369;
+
+    text-shadow:
+    0 0 15px rgba(255,211,105,.5);
+
+    font-family:monospace;
+}
+
+
+/* ---------- STAT CARDS ---------- */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.stat{
+    padding:22px;
+    text-align:center;
+
+    background:rgba(255,211,105,.07);
+    border:1px solid rgba(255,211,105,.15);
+
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:scale(1.04);
+    background:rgba(255,211,105,.13);
+}
+
+.stat-number{
+    font-size:30px;
+    color:#FFD369;
+    font-weight:bold;
+}
+
+.stat-text{
+    color:#aaa;
+    margin-top:6px;
+}
+
+
+/* ---------- MOUSE EVENT ---------- */
+
+#para1{
+    font-size:18px;
+    line-height:1.8;
+    color:#ddd;
+
+    padding:20px;
+
+    border-left:4px solid #FFD369;
+
+    background:rgba(255,255,255,.04);
+
+    border-radius:10px;
+
+    transition:.4s;
+}
+
+#para1:hover{
+    background:rgba(255,211,105,.08);
+}
+
+
+/* ---------- ANIMATION ---------- */
+
+#road{
+    width:100%;
+    height:130px;
+
+    position:relative;
+    overflow:hidden;
+
+    border-radius:15px;
+
+    background:
+    linear-gradient(#18242b 0 55%,#333 55% 100%);
+
+    border:1px solid rgba(255,255,255,.1);
+}
+
+
+/* road markings */
+
+#road::after{
+    content:"";
+    position:absolute;
+    bottom:20px;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:repeating-linear-gradient(
+        90deg,
+        #FFD369 0px,
+        #FFD369 50px,
+        transparent 50px,
+        transparent 90px
+    );
+}
+
+
+/* building */
+
+#building{
+    width:110px;
+    height:90px;
+
+    object-fit:cover;
+
+    position:absolute;
+    left:0;
+    top:10px;
+
+    border-radius:10px;
+
+    border:2px solid #FFD369;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.5);
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+.buttons{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    padding:12px 28px;
+
+    margin:5px;
+
+    border:none;
+    border-radius:30px;
+
+    background:#FFD369;
+    color:#111;
+
+    font-weight:bold;
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    background:#fff;
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 8px 20px rgba(255,211,105,.2);
+}
+
+.stop{
+    background:#333;
+    color:white;
+    border:1px solid #555;
+}
+
+
+/* ---------- PROJECT CARDS ---------- */
+
+#projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.project{
+    padding:20px;
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-6px);
+    border-color:#FFD369;
+}
+
+.project-icon{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.project h3{
+    color:#FFD369;
+    margin-bottom:8px;
+}
+
+.project p{
+    color:#bbb;
+    font-size:14px;
+    line-height:1.6;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#888;
+}
+
+footer strong{
+    color:#FFD369;
+}
+
+.footer-line{
+    width:60%;
+    height:1px;
+    background:rgba(255,255,255,.1);
+    margin:0 auto 20px;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:700px){
+
+    body{
+        padding:12px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    #projects{
+        grid-template-columns:1fr;
+    }
+
+    nav a{
+        padding:10px;
+    }
+
+    #clock{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="logo">
+🏛 ELITE
+</div>
+
+<div class="tagline">
+ARCHITECTURAL FIRM
+</div>
+
+<div class="line"></div>
+
+<p>
+Designing Tomorrow's Landmarks Today
+</p>
+
+</section>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+<a href="#clockSection">TIME</a>
+<a href="#vision">VISION</a>
+<a href="#animation">PROJECT</a>
+<a href="#projectsSection">PORTFOLIO</a>
+
+</nav>
+
+
+<!-- ================= DIGITAL CLOCK ================= -->
+
+<div class="box clock-box" id="clockSection">
+
+<div class="clock-label">
+Current Local Time
+</div>
+
+<div id="clock">
+00:00:00
+</div>
+
+</div>
+
+
+<!-- ================= STATS ================= -->
+
+<div class="box">
+
+<h2>Elite By Design</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-number">50+</div>
+<div class="stat-text">Projects</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">15+</div>
+<div class="stat-text">Years Experience</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">100%</div>
+<div class="stat-text">Creative Vision</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= VISION ================= -->
+
+<div class="box" id="vision">
+
+<h2>Our Architectural Vision</h2>
+
+<p id="para1"
+onmouseover="incSize()"
+onmouseout="decSize()">
+
+Elite Architectural Firm combines creativity, technology and
+sustainable design to create modern spaces that are both beautiful
+and functional. Move your mouse over this paragraph to explore
+our interactive design.
+
+</p>
+
+</div>
+
+
+<!-- ================= DYNAMIC BACKGROUND ================= -->
+
+<div class="box">
+
+<h2>Dynamic Design Environment</h2>
+
+<p style="color:#bbb;line-height:1.7;">
+
+Our webpage dynamically changes its background using JavaScript
+timing events. The design continuously evolves just like modern
+architecture.
+
+</p>
+
+</div>
+
+
+<!-- ================= PROJECT ANIMATION ================= -->
+
+<div class="box" id="animation">
+
+<h2>Architectural Project Animation</h2>
+
+<div id="road">
+
+<img id="building"
+src="building.jpeg"
+alt="Building">
+
+</div>
+
+<div class="buttons">
+
+<button onclick="move()">
+▶ Move Project
+</button>
+
+<button class="stop" onclick="stop()">
+■ Stop
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<div class="box" id="projectsSection">
+
+<h2>Featured Projects</h2>
+
+<div id="projects"></div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-line"></div>
+
+<p>
+<strong>🏛 ELITE ARCHITECTURAL FIRM</strong>
+</p>
+
+<p style="margin-top:8px;">
+Designing spaces. Defining skylines.
+</p>
+
+<p style="margin-top:15px;">
+© 2026 Elite Architectural Firm
+</p>
+
+</footer>
+
+</div>
+
+
+<script>
+
+
+/* =====================================
+   1. DIGITAL CLOCK
+===================================== */
+
+function display(){
+
+    var d = new Date();
+
+    var h = String(d.getHours()).padStart(2,"0");
+    var m = String(d.getMinutes()).padStart(2,"0");
+    var s = String(d.getSeconds()).padStart(2,"0");
+
+    document.getElementById("clock").innerHTML =
+    h + ":" + m + ":" + s;
+}
+
+display();
+
+setInterval(display,1000);
+
+
+
+/* =====================================
+   2. DYNAMIC BACKGROUND
+===================================== */
+
+function setBackgroundColor(){
+
+    var red = Math.floor(Math.random()*40);
+    var green = Math.floor(Math.random()*60);
+    var blue = Math.floor(Math.random()*70);
+
+    document.body.style.background =
+    "linear-gradient(135deg," +
+    "rgb("+red+","+green+","+blue+")," +
+    "#081219)";
+}
+
+setInterval(setBackgroundColor,30000);
+
+
+
+/* =====================================
+   3. MOUSE EVENTS
+===================================== */
+
+function incSize(){
+
+    document.getElementById("para1").style.fontSize="25px";
+
+}
+
+function decSize(){
+
+    document.getElementById("para1").style.fontSize="18px";
+
+}
+
+
+
+/* =====================================
+   4. PROJECT ANIMATION
+===================================== */
+
+var imgObj;
+var animate;
+
+function init(){
+
+    imgObj=document.getElementById("building");
+
+    imgObj.style.position="absolute";
+    imgObj.style.left="0px";
+
+}
+
+function moveRight(){
+
+    var position=parseInt(imgObj.style.left);
+
+    if(position >= 950){
+
+        imgObj.style.left="0px";
+        position=0;
+
+    }
+
+    imgObj.style.left=position+1+"px";
+
+    animate=setTimeout(moveRight,10);
+
+}
+
+function move(){
+
+    clearTimeout(animate);
+
+    moveRight();
+
+}
+
+function stop(){
+
+    clearTimeout(animate);
+
+}
+
+window.onload=init;
+
+
+
+/* =====================================
+   5. ARRAY OF OBJECTS
+===================================== */
+
+var projects=[
+
+{
+name:"Modern Villa",
+regno:"EA101",
+year:1998,
+icon:"🏡"
+},
+
+{
+name:"Luxury Apartment",
+regno:"EA102",
+year:2002,
+icon:"🏢"
+},
+
+{
+name:"Smart Office",
+regno:"EA103",
+year:2005,
+icon:"🏙️"
+}
+
+];
+
+
+for(var i=0;i<projects.length;i++){
+
+    var result="";
+
+    if(projects[i].year < 2000){
+
+        result="Designed before 2000";
+
+    }
+
+    else{
+
+        result="Designed after 2000";
+
+    }
+
+
+    document.getElementById("projects").innerHTML +=
+
+    "<div class='project'>" +
+
+    "<div class='project-icon'>"+
+    projects[i].icon+
+    "</div>" +
+
+    "<h3>"+
+    projects[i].name+
+    "</h3>" +
+
+    "<p><b>Project ID:</b> "+
+    projects[i].regno+
+    "</p>" +
+
+    "<p><b>Year:</b> "+
+    projects[i].year+
+    "</p>" +
+
+    "<p style='color:#FFD369;margin-top:8px;'>"+
+    result+
+    "</p>" +
+
+    "</div>";
+
+}
+
+</script>
+
+</body>
+</html>
